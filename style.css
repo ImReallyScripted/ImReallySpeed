@@ -1,18 +1,30 @@
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 .text {
     font-family: "sans-serif", "Segoe UI";
     color: Black;
     flex: 1;
     padding: 20px;
 }
+.centre_text {
+    font-family: "sans-serif", "Segoe UI";
+    color: Black;
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+}
 .links {
     text-decoration: none;
-    text-align: left;
+    text-align: center;
 }
 .links a {
   display: inline-block;
   background-color: #1e293b; 
   color: #f8fafc;            
-  padding: 5px 8px;
+  padding: 10px 16px;
   margin: 8px;
   border-radius: 10px;
   text-decoration: none;
@@ -25,12 +37,37 @@
   background-color: #334155; 
   color: #e2e8f0;           
 }
+.footer_links {
+    text-decoration: none;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.footer_links a {
+  display: inline-block;
+  /*background-color: #1e293b; */
+  color: #f8fafc;            
+  padding: 5px 8px;
+  margin: 8px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 500;
+  font-family: "Segoe UI", sans-serif;
+  /*box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.3s ease, color 0.3s ease;*/
+}
+/*.footer_links a:hover {
+  background-color: #334155; 
+  color: #e2e8f0;           
+}*/
 body {
       display: flex;
       flex-direction: column;
       min-height: 100vh;
       margin: 0;
       font-family: Arial, sans-serif;
+      overflow-x: clip;
     }
 footer {
     background-color: #222;
@@ -45,4 +82,93 @@ footer a {
 }
 footer a:hover {
     text-decoration: underline;
+}
+header {
+  background-color: #000000;
+  color: #ffffff;
+  padding: 30px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/*header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}*/
+
+/* 1. Register a custom angle variable so CSS can smoothly animate it */
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+
+.glow-header {
+  position: relative;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  
+  
+  width: 100%;
+  max-width: border-box;
+  padding: 1.5rem 5%;
+  background: #121216;
+  color: #ffffff;
+  border-radius: 0px;
+}
+
+.glow-header::before,
+.glow-header::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  z-index: -1;
+  z-index: -1;
+  border-radius: 0px; 
+  
+  
+  background-image: conic-gradient(
+    from var(--angle),
+    #00f2fe,
+    #4facfe,
+    #f093fb,
+    #f5576c,
+    #00f2fe
+  );
+  animation: spin-glow 4s linear infinite;
+}
+
+.glow-header::before {
+  filter: blur(20px);
+  opacity: 0.75;
+}
+
+@keyframes spin-glow {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+.header-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.header-col a {
+  color: #a1a1aa;
+  text-decoration: none;
 }
